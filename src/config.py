@@ -19,12 +19,13 @@ SUN = Sun(LATITUDE, LONGITUDE)
 
 # active tasks to schedule and store
 SCHEDULE = [
-    tasks.PlugsTask(17, 0, [("patio lights", True)]),
-    tasks.PlugsTask(18, 0, [("patio lights", False)]),
     tasks.NhlGameStartTask("nyr"),
-    tasks.SunriseTask([("porch lights", False)], minute_offset=30),
+    tasks.SunriseTask(
+        [("front lights", False), ("side lights", False)], minute_offset=30
+    ),
     tasks.SunsetTask(
-        [("christmas tree", True), ("porch lights", True)], minute_offset=-45
+        [("tree lights", True), ("front lights", True), ("side lights", True)],
+        minute_offset=-45,
     ),
 ]
 
