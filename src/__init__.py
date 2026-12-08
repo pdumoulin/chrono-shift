@@ -37,9 +37,7 @@ def run() -> None:
                 )
 
         # filter out executions outside of script runtime
-        executions = [
-            x for x in executions if x.dt < stop_time
-        ]
+        executions = [x for x in executions if x.dt < stop_time]
 
         # validate task times
         for execution in sorted(executions, key=lambda e: e.dt):
